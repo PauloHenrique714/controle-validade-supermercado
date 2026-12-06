@@ -31,6 +31,7 @@ public class ProdutoController {
         if (!model.containsAttribute("produto")) {
             model.addAttribute("produto", new Produto());
         }
+        carregarTabela(model);
         return "produtos";
     }
 
@@ -42,10 +43,25 @@ public class ProdutoController {
         }
         if (result.hasErrors()) {
             model.addAttribute("erro", "Não foi possível cadastrar o produto. Corrija os campos destacados.");
+            carregarTabela(model);
             return "produtos";
         }
         service.salvar(produto);
         redirect.addFlashAttribute("sucesso", "Produto cadastrado com sucesso.");
         return "redirect:/produtos";
+    }
+
+    @PostMapping("/{id}/excluir")
+    public String excluir(@PathVariable Long id, RedirectAttributes redirect) {
+        if (service.excluir(id)) {
+            redirect.addFlashAttribute("sucesso", "Produto excluído com sucesso.");
+        } else {
+            redirect.addFlashAttribute("erro", "Produto não encontrado. Ele pode já ter sido excluído.");
+        }
+        return "redirect:/produtos";
+    }
+
+    private void carregarTabela(Model model) {
+        model.addAttribute("produtos", service.listar());
     }
 }

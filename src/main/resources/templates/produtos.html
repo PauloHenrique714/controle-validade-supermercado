@@ -43,6 +43,43 @@
             </div>
         </form>
     </section>
+    <section class="cartao p-3 p-md-4" aria-labelledby="titulo-lista">
+        <h2 class="h5 fw-bold mb-3" id="titulo-lista">Produtos cadastrados</h2>
+        <p class="text-secondary small mb-2" th:text="${#lists.size(produtos)} + ' produto(s) listado(s)'"></p>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <caption class="visually-hidden">Produtos cadastrados, ordenados pela validade mais próxima</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Validade</th>
+                    <th scope="col" class="text-end">Quantidade</th>
+                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${produtos}">
+                    <td class="fw-semibold" th:text="${p.nome}"></td>
+                    <td th:text="${p.codigo}"></td>
+                    <td th:text="${p.categoria}"></td>
+                    <td th:text="${#temporals.format(p.dataValidade, 'dd/MM/yyyy')}"></td>
+                    <td class="text-end" th:text="${p.quantidade}"></td>
+                    <td class="text-end">
+                        <form th:action="@{/produtos/{id}/excluir(id=${p.id})}" method="post" th:data-nome="${p.nome}"
+                              onsubmit="return confirm('Excluir o produto &quot;' + this.dataset.nome + '&quot;? Esta ação não pode ser desfeita.');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir<span class="visually-hidden" th:text="${' ' + p.nome}"></span></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(produtos)}">
+                    <td colspan="7" class="text-center text-secondary py-4">Nenhum produto encontrado.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
 <footer th:replace="~{fragments :: rodape}"></footer>
 </body>
