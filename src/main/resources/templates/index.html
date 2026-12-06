@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Painel inicial')}"></head>
+<body>
+<header th:replace="~{fragments :: topo('painel')}"></header>
+<main class="container py-4">
+    <section class="hero mb-4" aria-labelledby="titulo-painel">
+        <h1 class="h2 fw-bold" id="titulo-painel">Sistema de Controle de Validade</h1>
+        <p class="fs-5 mb-4 descricao">Cadastre os produtos do supermercado e veja quais estão próximos do vencimento ou já venceram, para agir antes que sejam perdidos.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light" th:href="@{/produtos#cadastro}">Cadastrar produto</a>
+            <a class="btn btn-outline-light" th:href="@{/produtos}">Consultar produtos</a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

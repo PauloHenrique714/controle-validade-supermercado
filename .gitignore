@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# Banco de dados H2 local (arquivos gerados ao executar)
+data/
+*.mv.db
+*.trace.db
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+HELP.md
