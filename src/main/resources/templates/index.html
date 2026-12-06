@@ -12,6 +12,14 @@
             <a class="btn btn-outline-light" th:href="@{/produtos}">Consultar produtos</a>
         </div>
     </section>
+    <section class="row g-3" aria-label="Resumo dos produtos">
+        <div class="col-12 col-md-4">
+            <a class="cartao contador" th:href="@{/produtos}">
+                <span class="rotulo">Produtos cadastrados</span>
+                <span class="numero" th:text="${total}">0</span>
+            </a>
+        </div>
+    </section>
 </main>
 <footer th:replace="~{fragments :: rodape}"></footer>
 </body>
