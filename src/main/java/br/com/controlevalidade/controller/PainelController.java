@@ -1,5 +1,6 @@
 package br.com.controlevalidade.controller;
 
+import br.com.controlevalidade.entity.Situacao;
 import br.com.controlevalidade.service.ProdutoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,6 +18,8 @@ public class PainelController {
     @GetMapping("/")
     public String painel(Model model) {
         model.addAttribute("total", service.total());
+        model.addAttribute("proximos", service.contar(Situacao.PROXIMO));
+        model.addAttribute("vencidos", service.contar(Situacao.VENCIDO));
         return "index";
     }
 }

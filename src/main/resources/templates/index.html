@@ -19,6 +19,20 @@
                 <span class="numero" th:text="${total}">0</span>
             </a>
         </div>
+        <div class="col-12 col-md-4">
+            <a class="cartao contador" th:href="@{/produtos(situacao='PROXIMO')}">
+                <span class="situacao situacao-proximo">! Próximos do vencimento</span>
+                <span class="numero" th:text="${proximos}">0</span>
+                <span class="detalhe">vencem em até 30 dias</span>
+            </a>
+        </div>
+        <div class="col-12 col-md-4">
+            <a class="cartao contador" th:href="@{/produtos(situacao='VENCIDO')}">
+                <span class="situacao situacao-vencido">✕ Vencidos</span>
+                <span class="numero" th:text="${vencidos}">0</span>
+                <span class="detalhe">precisam sair da venda</span>
+            </a>
+        </div>
     </section>
 </main>
 <footer th:replace="~{fragments :: rodape}"></footer>

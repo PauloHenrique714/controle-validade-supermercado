@@ -87,4 +87,12 @@ public class Produto {
     public void setQuantidade(Integer quantidade) {
         this.quantidade = quantidade;
     }
+
+    /** Calculada automaticamente a partir da data de validade; não é gravada no banco. */
+    public Situacao getSituacao() {
+        if (dataValidade == null) {
+            return null;
+        }
+        return Situacao.classificar(dataValidade, LocalDate.now());
+    }
 }

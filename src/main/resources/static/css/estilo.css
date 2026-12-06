@@ -76,3 +76,8 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible {
 .table th { background: #E4EFE8; color: #14532D; white-space: nowrap; }
 
 .rodape { text-align: center; font-size: .85rem; color: var(--texto-suave); padding: 1.5rem 1rem; }
+
+.situacao { display: inline-block; font-weight: 700; font-size: .85rem; padding: .25rem .65rem; border-radius: 999px; white-space: nowrap; }
+.situacao-vencido { background: #FDE8E8; color: #9B1C1C; }
+.situacao-proximo { background: #FEF3C7; color: #7A4A00; }
+.situacao-prazo { background: #DCF2E3; color: #14532D; }

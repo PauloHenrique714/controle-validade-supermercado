@@ -45,6 +45,14 @@
     </section>
     <section class="cartao p-3 p-md-4" aria-labelledby="titulo-lista">
         <h2 class="h5 fw-bold mb-3" id="titulo-lista">Produtos cadastrados</h2>
+        <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Filtrar por situação">
+            <a class="btn btn-sm" th:classappend="${filtro == null} ? 'btn-primary' : 'btn-outline-primary'"
+               th:attr="aria-current=${filtro == null} ? 'page' : null" th:href="@{/produtos}">Todos</a>
+            <a class="btn btn-sm" th:each="s : ${situacoes}"
+               th:classappend="${filtro == s} ? 'btn-primary' : 'btn-outline-primary'"
+               th:attr="aria-current=${filtro == s} ? 'page' : null"
+               th:href="@{/produtos(situacao=${s.name()})}" th:text="${s.rotulo}">Situação</a>
+        </nav>
         <p class="text-secondary small mb-2" th:text="${#lists.size(produtos)} + ' produto(s) listado(s)'"></p>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -56,6 +64,7 @@
                     <th scope="col">Categoria</th>
                     <th scope="col">Validade</th>
                     <th scope="col" class="text-end">Quantidade</th>
+                    <th scope="col">Situação</th>
                     <th scope="col"><span class="visually-hidden">Ações</span></th>
                 </tr>
                 </thead>
@@ -66,6 +75,7 @@
                     <td th:text="${p.categoria}"></td>
                     <td th:text="${#temporals.format(p.dataValidade, 'dd/MM/yyyy')}"></td>
                     <td class="text-end" th:text="${p.quantidade}"></td>
+                    <td><span class="situacao" th:classappend="${p.situacao.classeCss}" th:text="${p.situacao.simbolo + ' ' + p.situacao.rotulo}"></span></td>
                     <td class="text-end">
                         <form th:action="@{/produtos/{id}/excluir(id=${p.id})}" method="post" th:data-nome="${p.nome}"
                               onsubmit="return confirm('Excluir o produto &quot;' + this.dataset.nome + '&quot;? Esta ação não pode ser desfeita.');">

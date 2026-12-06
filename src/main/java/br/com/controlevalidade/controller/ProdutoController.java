@@ -1,6 +1,7 @@
 package br.com.controlevalidade.controller;
 
 import br.com.controlevalidade.entity.Produto;
+import br.com.controlevalidade.entity.Situacao;
 import br.com.controlevalidade.service.ProdutoService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -27,11 +28,11 @@ public class ProdutoController {
     }
 
     @GetMapping
-    public String pagina(Model model) {
+    public String pagina(@RequestParam(required = false) Situacao situacao, Model model) {
         if (!model.containsAttribute("produto")) {
             model.addAttribute("produto", new Produto());
         }
-        carregarTabela(model);
+        carregarTabela(model, situacao);
         return "produtos";
     }
 
@@ -43,7 +44,7 @@ public class ProdutoController {
         }
         if (result.hasErrors()) {
             model.addAttribute("erro", "Não foi possível cadastrar o produto. Corrija os campos destacados.");
-            carregarTabela(model);
+            carregarTabela(model, null);
             return "produtos";
         }
         service.salvar(produto);
@@ -61,7 +62,9 @@ public class ProdutoController {
         return "redirect:/produtos";
     }
 
-    private void carregarTabela(Model model) {
-        model.addAttribute("produtos", service.listar());
+    private void carregarTabela(Model model, Situacao filtro) {
+        model.addAttribute("produtos", service.listar(filtro));
+        model.addAttribute("filtro", filtro);
+        model.addAttribute("situacoes", Situacao.values());
     }
 }
